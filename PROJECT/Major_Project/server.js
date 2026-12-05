@@ -27,7 +27,7 @@ app.use('/api/events', eventRoutes);
 // Step 4: Serve frontend files from the "public" folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Step 5: Send index.html if user visits any unknown non-API page
+// Step 5: Send index.html for any unknown non-API page
 app.get('*', (req, res) => {
   if (req.path.startsWith('/api')) {
     return res.status(404).json({ success: false, message: 'API route not found' });
