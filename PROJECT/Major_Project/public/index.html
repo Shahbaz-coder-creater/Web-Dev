@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jamia Millia Islamia — Event & Notice Board Portal</title>
+  <meta name="description" content="Jamia Millia Islamia University official Event and Notice Board Portal for students." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Clean White JMI Navbar -->
+  <header class="navbar">
+    <div class="container">
+      <a href="/" class="navbar-brand" title="Jamia Millia Islamia">
+        <img src="/jmi-logo.svg" alt="Jamia Millia Islamia Logo" class="jmi-wordmark" />
+        <span class="navbar-subbadge">Event &amp; Notice<br />Portal</span>
+      </a>
+      <nav class="navbar-nav" id="navMenu">
+        <a href="#notices">Notices</a>
+        <a href="#events">Events</a>
+      </nav>
+      <div class="navbar-actions">
+        <a href="/admin-login.html" class="btn-nav-admin">Admin Login</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Compact Portal Banner -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="hero-kicker">Student Information Portal</div>
+      <h1>College Notice Board &amp; Upcoming Events</h1>
+      <p>Browse official university circulars, exam schedules, and register directly for campus events.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Simple Unified Search & Filter Bar -->
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="view-tabs" id="viewTabs">
+            <button class="view-tab active" data-view="all">All</button>
+            <button class="view-tab" data-view="notices">Notices</button>
+            <button class="view-tab" data-view="events">Events</button>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search notices or events…" autocomplete="off" />
+          </div>
+        </div>
+        <div class="category-tabs" id="categoryTabs">
+          <button class="cat-tab active" data-cat="All">All Categories</button>
+          <button class="cat-tab" data-cat="Examination">Examination</button>
+          <button class="cat-tab" data-cat="Holiday">Holiday</button>
+          <button class="cat-tab" data-cat="Placement">Placement</button>
+          <button class="cat-tab" data-cat="Admission">Admission</button>
+          <button class="cat-tab" data-cat="General">General</button>
+        </div>
+      </div>
+
+      <!-- Notices Section -->
+      <section class="content-section" id="notices">
+        <div class="section-header">
+          <h2 class="section-title">Notice Board</h2>
+          <span class="section-count" id="noticeCount">Loading…</span>
+        </div>
+        <div id="noticesContainer">
+          <div class="notices-grid" id="noticesSkeleton">
+            <div class="skeleton-card"><div class="skeleton skeleton-line" style="width:28%"></div><div class="skeleton skeleton-line" style="width:65%"></div></div>
+            <div class="skeleton-card"><div class="skeleton skeleton-line" style="width:35%"></div><div class="skeleton skeleton-line" style="width:75%"></div></div>
+          </div>
+          <div class="notices-grid hidden" id="noticesList"></div>
+        </div>
+      </section>
+
+      <!-- Events Section -->
+      <section class="content-section" id="events">
+        <div class="section-header">
+          <h2 class="section-title">Upcoming Events</h2>
+          <span class="section-count" id="eventCount">Loading…</span>
+        </div>
+        <div id="eventsContainer">
+          <div class="events-grid" id="eventsSkeleton">
+            <div class="skeleton-card" style="height:180px"></div>
+            <div class="skeleton-card" style="height:180px"></div>
+            <div class="skeleton-card" style="height:180px"></div>
+          </div>
+          <div class="events-grid hidden" id="eventsList"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Registration Modal -->
+  <div class="modal-overlay" id="regModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h2>Event Registration</h2>
+          <p id="regEventTitle" class="text-muted">Fill in your details below</p>
+        </div>
+        <button class="modal-close" id="regModalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="regFormError" class="login-error hidden"></div>
+        <form id="regForm" novalidate>
+          <input type="hidden" id="regEventId" />
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name <span class="required">*</span></label>
+            <input class="form-control" type="text" id="regName" placeholder="e.g. Shahbaz Ali" maxlength="60" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regStudentId">JMI Student ID <span class="required">*</span></label>
+            <input class="form-control" type="text" id="regStudentId" placeholder="e.g. 2022BTECH-CSE-001" maxlength="30" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regCourse">Course / Programme <span class="required">*</span></label>
+            <input class="form-control" type="text" id="regCourse" placeholder="e.g. B.Tech Computer Engineering" maxlength="60" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address <span class="required">*</span></label>
+            <input class="form-control" type="email" id="regEmail" placeholder="your@jmi.ac.in" maxlength="100" required />
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="regCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="regSubmitBtn">Register Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
